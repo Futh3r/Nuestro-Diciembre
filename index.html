@@ -305,12 +305,15 @@ const crParts=(date=new Date())=>{
   return out;
 };
 const crClockValue=(p)=>Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
-const RELEASE_AT=Date.UTC(YEAR,11,1,20,0,0); // 1 de diciembre, 8:00 p. m. en Costa Rica
+const RELEASE_AT=Date.UTC(YEAR,11,1,23,11,0); // 1 de diciembre, 11:11 p. m. en Costa Rica (formato 24 h: 23:11)
+const RKEY='nuestro-diciembre-liberado';
+const wasReleased=()=>{try{return localStorage.getItem(RKEY)==='1'}catch(e){return false}};
+const markReleased=()=>{try{localStorage.setItem(RKEY,'1')}catch(e){}};
 const crNowValue=(date=new Date())=>crClockValue(crParts(date))+date.getMilliseconds();
 const today=()=>{
   if(PV!==null)return PV;
   const p=crParts();
-  if(crNowValue()<RELEASE_AT)return 0;
+  if(crNowValue()<RELEASE_AT && !wasReleased())return 0;
   if(p.year>YEAR || (p.year===YEAR && p.month>12))return 25;
   if(p.year<YEAR || (p.year===YEAR && p.month<12))return 0;
   return Math.min(25,p.day);
@@ -511,11 +514,11 @@ function updateNextCountdown(){
 function updateReleaseState(){
  if(PREVIEW){activateApp();return}
  const now=new Date(),remaining=RELEASE_AT-crNowValue(now);
- if(remaining>0){
+ if(remaining>0 && !wasReleased()){
    releaseScreen.hidden=false;calendarApp.hidden=true;document.title='';
    releaseClock.textContent=formatTime(remaining);
  }else{
-   activateApp();
+   markReleased();activateApp();
   const day=today();
   if(day!==lastPaintedDay){paint();lastPaintedDay=day}
   updateNextCountdown();
