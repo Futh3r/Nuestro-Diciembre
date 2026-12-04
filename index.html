@@ -183,6 +183,7 @@ h1{font:500 clamp(2.8rem,10vw,6rem)/1 'Cormorant Garamond',Georgia,serif;text-al
 @keyframes show{to{opacity:1}}
 .hz span{text-shadow:0 0 10px rgba(232,213,220,.45)}
 .hz{filter:drop-shadow(0 0 18px rgba(217,188,126,.18))}
+.ins2{font:italic 500 1.5rem/1.4 'Cormorant Garamond',serif;color:var(--ivory);text-align:center;margin:0 0 12px}.ins2.b{margin:14px 0 0;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ const CONTENT={
  1:[L(['Bienvenida a Nuestro diciembre.','Quería hacerte algo bonito para diciembre y sé que querias un calendario de adviento, así que hice esto para ti, espero que lo disfrutes mi señorita hermosa. Te amo 💜'])],
  2:[A('media/audio/snowman.mp3'),L(['Si el sol me quisiera lejos de ti,\nme haría de nieve y me quedaría.\nQue el invierno entero sea nuestra casa\ny cada copo, una promesa que no se derrite.','No temas al deshielo, amor mío:\nyo sé volver a ser escarcha,\nyo sé amanecer en tu mismo lugar\naunque cambien todas las estaciones.','Escóndeme del mundo dentro de tu abrigo,\nllévame al norte, donde todo se queda quieto\ny solo importan tu mano, mi mano\ny nada más.','Y si algún día el invierno nos abandona,\nsi el último copo se atreve a caer,\ncuando ya no nieve sobre los tejados,\ny el frío se marche sin mirar atrás,\nno necesitaré que vuelva el invierno,\nsi contigo cualquier día es Navidad.'],'poem')],
  3:[X('bouquet')],
- 4:[{type:'photo',src:'media/img/gilraen.jpg'}],
+ 4:[{type:'photo',src:'media/img/gilraen.jpg'},L(['¿Recuerdas este día? Pienso en él recurrentemente. Para mí el más hermoso regalo siempre vas a ser tú, tu felicidad y la oportunidad de vivir cada experiencia junto a ti. Te amo señorita 💗'],'rose')],
  5:[L(['Hoy es 5 de diciembre y quería detenerme un momento solo para darte las gracias.','Gracias por tu paciencia, por tu risa, por cada abrazo que llega justo cuando lo necesito. Gracias por quedarte, por escucharme y por hacer de cualquier lugar un hogar.','Gracias por todo, de verdad: por lo grande, por lo pequeño y por todo lo que haces sin darte cuenta.','Si este diciembre se siente tan bonito, es porque tú estás en él.'],'rose')],
  6:[X('tree')],
  7:[X('chat')],
@@ -416,7 +417,7 @@ function initFx(){
 /* 6 · arbol para decorar */
 FX.tree=e=>{
  let sel='#D9BC7E',n=0;
- e.innerHTML=`<div class="tw"><svg viewBox="0 0 200 250"><g stroke-linejoin="round" stroke-width="8"><rect x="88" y="214" width="24" height="30" fill="#3a2530" stroke="none"/><path d="M100 120L176 214H24z" fill="#26402f" stroke="#26402f"/><path d="M100 70L162 160H38z" fill="#2F4A3F" stroke="#2F4A3F"/><path d="M100 26L144 104H56z" fill="#3a5b4b" stroke="#3a5b4b"/></g><g class="ob"></g><g class="sr"></g></svg></div><div class="tray"></div>`;
+ e.innerHTML=`<p class="ins2">Decora nuestro árbol</p><div class="tw"><svg viewBox="0 0 200 250"><g stroke-linejoin="round" stroke-width="8"><rect x="88" y="214" width="24" height="30" fill="#3a2530" stroke="none"/><path d="M100 120L176 214H24z" fill="#26402f" stroke="#26402f"/><path d="M100 70L162 160H38z" fill="#2F4A3F" stroke="#2F4A3F"/><path d="M100 26L144 104H56z" fill="#3a5b4b" stroke="#3a5b4b"/></g><g class="ob"></g><g class="sr"></g></svg></div><div class="tray"></div>`;
  const svg=e.querySelector('svg'),ob=e.querySelector('.ob'),tray=e.querySelector('.tray');
  const btn=(c,k)=>{const b=mk('button');b.style.setProperty('--c',c);b.onclick=()=>{sel=k;tray.querySelectorAll('button').forEach(x=>x.classList.toggle('s',x===b))};tray.appendChild(b);return b};
  ['#D9BC7E','#E8D5DC','#C8B5D8','#9a4a6a','#F5EBDD'].forEach((c,i)=>{const b=btn(c,c);if(!i)b.classList.add('s')});
@@ -447,7 +448,7 @@ FX.sky=e=>{
  const him=`<g fill="#0e0816">${sil(223,232,1.15)}</g>`;
  const st=[...Array(52)].map((_,i)=>`<circle class="li" cx="${(i*97)%400}" cy="${(i*53)%170+4}" r="${.5+(i%3)*.45}" fill="#F5EBDD" style="animation-delay:${(i%9)*.4}s"/>`).join('');
  const big=[[60,40],[310,70],[140,22],[260,30],[30,110]].map((c,i)=>`<path class="li" transform="translate(${c[0]} ${c[1]})" d="M0-6L1.2-1.2 6 0 1.2 1.2 0 6-1.2 1.2-6 0-1.2-1.2z" fill="#F6DDA0" style="animation-delay:${i*.6}s"/>`).join('');
- e.innerHTML=`<div class="sk"><svg viewBox="0 0 400 300"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0816"/><stop offset=".7" stop-color="#2d1f3b"/><stop offset="1" stop-color="#4a3459"/></linearGradient></defs><rect width="400" height="300" fill="url(#sg)"/><path d="M-20 160Q120 70 250 100T430 30" stroke="#C8B5D8" stroke-opacity=".1" stroke-width="46" fill="none"/><path d="M-20 170Q120 90 250 115T430 50" stroke="#E8D5DC" stroke-opacity=".07" stroke-width="16" fill="none"/>${st}${big}<path d="M338 34A20 20 0 1 0 360 64A16 16 0 1 1 338 34z" fill="#F5EBDD" opacity=".9"/><g class="sg2"><path class="shoot" d="M0 0l34 20"/></g><path d="M0 238Q100 208 200 228T400 218V300H0z" fill="#4a3459"/>${her}${him}<path d="M0 268Q120 240 220 260T400 250V300H0z" fill="#E8D5DC" opacity=".93"/><path d="M14 252l13-40 13 40zM38 252l10-30 10 30zM346 254l13-44 13 44zM372 254l9-26 9 26z" fill="#1d1328"/><circle cx="262" cy="232" r="9" fill="url(#gh)" class="li"/><rect x="259" y="228" width="6" height="8" rx="1.5" fill="#0e0816"/></svg></div>`;
+ e.innerHTML=`<div class="sk"><svg viewBox="0 0 400 300"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0816"/><stop offset=".7" stop-color="#2d1f3b"/><stop offset="1" stop-color="#4a3459"/></linearGradient></defs><rect width="400" height="300" fill="url(#sg)"/><path d="M-20 160Q120 70 250 100T430 30" stroke="#C8B5D8" stroke-opacity=".1" stroke-width="46" fill="none"/><path d="M-20 170Q120 90 250 115T430 50" stroke="#E8D5DC" stroke-opacity=".07" stroke-width="16" fill="none"/>${st}${big}<path d="M338 34A20 20 0 1 0 360 64A16 16 0 1 1 338 34z" fill="#F5EBDD" opacity=".9"/><g class="sg2"><path class="shoot" d="M0 0l34 20"/></g><path d="M0 238Q100 208 200 228T400 218V300H0z" fill="#4a3459"/>${her}${him}<path d="M0 268Q120 240 220 260T400 250V300H0z" fill="#E8D5DC" opacity=".93"/><path d="M14 252l13-40 13 40zM38 252l10-30 10 30zM346 254l13-44 13 44zM372 254l9-26 9 26z" fill="#1d1328"/><circle cx="262" cy="232" r="9" fill="url(#gh)" class="li"/><rect x="259" y="228" width="6" height="8" rx="1.5" fill="#0e0816"/></svg></div><p class="ins2 b">Seremos nosotros eternamente 💗</p>`;
  const s=e.querySelector('.shoot'),g=e.querySelector('.sg2');
  e.querySelector('svg').onclick=()=>{g.setAttribute('transform',`translate(${40+Math.random()*200} ${10+Math.random()*60})`);s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go')};
  later(()=>e.querySelector('svg').onclick(),900);
