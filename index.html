@@ -475,7 +475,7 @@ FX.flower=e=>{const P=(n,r,c,o)=>[...Array(n)].map((_,i)=>`<g class="pt" style="
  e.innerHTML=`<div class="fw"><svg viewBox="0 0 200 200">${[0,1,2,3,4,5].map(i=>`<g class="pt" style="--a:${i*60+30}deg;--i:${i}"><path d="M100 100C84 80 88 50 100 36C112 50 116 80 100 100z" fill="#2F4A3F"/></g>`).join('')}${P(8,92,'#78618A',0)}${P(8,70,'#9a6aa0',22.5)}${P(8,46,'#E8D5DC',0)}<circle cx="100" cy="100" r="9" fill="#D9BC7E"/>${[...Array(7)].map((_,i)=>`<circle cx="${100+Math.cos(i*2)*5}" cy="${100+Math.sin(i*2)*5}" r="1.8" fill="#F6DDA0"/>`).join('')}</svg><p class="rv">Seré tuyo por siempre</p></div>`;
  const f=e.firstChild;f.onclick=()=>f.classList.add('open')};
 /* 13 · lista */
-FX.list=e=>{const T=['Tus rizos, que hacen lo que quieren','Tu risa','La forma en que me miras','Tus abrazos','Tu voz','Cómo me escuchas','Lo bonita que eres cuando no lo notas','Cómo haces que cualquier lugar se sienta como hogar','Podría seguir enumerando una infinidad de cosas, porque de ti todo me gusta. Y lo que aún no conozco, sé que también me va a encantar.'];
+FX.list=e=>{const T=['Tus hermosos rizos','Tu risa','La forma en que me miras','Tus abrazos','Tu voz','Cómo me escuchas','Lo íncreible que eres','Cómo haces que cualquier lugar donde estés se convierta en mi hogar','Podría seguir enumerando una infinidad de cosas, porque de ti absolutamente todo me gusta. Y lo que aún no conozco, sé que también me va a encantar.'];
  e.innerHTML=`<ol class="ls">${T.map((t,i)=>`<li class="${i>7?'end':''}" style="--i:${i}">${t}</li>`).join('')}</ol>`};
 /* 25 · viaje por los dias */
 FX.journey=e=>{e.innerHTML=`<div class="jr">${[...Array(24)].map((_,i)=>`<div class="st" style="--i:${i}"><div>${obj(i+1)}<em>${i+1}</em></div><div></div></div>`).join('')}</div>`};
