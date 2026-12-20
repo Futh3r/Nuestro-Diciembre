@@ -163,7 +163,7 @@ h1{font:500 clamp(2.8rem,10vw,6rem)/1 'Cormorant Garamond',Georgia,serif;text-al
 .wood{position:relative;width:min(92%,420px);padding:44px 26px 34px;border-radius:10px;text-align:center;font:600 1.4rem/1.5 'Cormorant Garamond',serif;color:#F1DDB0;background:repeating-linear-gradient(92deg,#6b4a3a 0 7px,#5e402f 7px 9px,#73523f 9px 16px);box-shadow:inset 0 0 0 6px #4a3126,inset 0 0 0 8px #8a6a52,0 18px 40px rgba(0,0,0,.45);text-shadow:0 1px 2px #2b1a12}
 .gl{position:absolute;left:0;top:-14px;width:100%}
 .cs{display:flex;gap:26px;margin-top:18px}.cs u{width:12px;height:34px;background:var(--ivory);border-radius:2px;position:relative}.cs u::before{content:"";position:absolute;left:3px;top:-16px;width:6px;height:13px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#F6DDA0;box-shadow:0 0 14px 4px rgba(246,221,160,.6);animation:fk 1.8s ease-in-out infinite}
-.hz{position:relative;width:min(88vw,340px);aspect-ratio:1.05;animation:beat 2.2s ease-in-out infinite}.hz span{position:absolute;font:italic 500 var(--f) 'Cormorant Garamond',serif;color:var(--rose);opacity:0;animation:show .9s forwards;transform:translate(-50%,-50%);white-space:nowrap}
+.hx{position:relative;margin:0 auto;max-width:100%}.hx canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}.hw{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;letter-spacing:.02em;font:italic 600 clamp(1.9rem,9vw,2.9rem)/1 'Cormorant Garamond',serif;color:var(--ivory);text-shadow:0 0 18px rgba(232,150,180,.9),0 0 42px rgba(217,188,126,.55);opacity:0;animation:show 2s 2.4s forwards}
 @keyframes beat{50%{transform:scale(1.04)}}
 .ws2{position:relative;height:430px;width:min(92vw,380px);overflow:hidden;border-radius:16px;background:linear-gradient(#1d1328,#30213D)}
 .wst{position:absolute;top:-70px;width:110px;display:flex;flex-direction:column;align-items:center;font:500 1rem/1.2 'Cormorant Garamond',serif;text-align:center;color:var(--ivory);animation:fall 9s linear infinite;cursor:pointer}
@@ -181,8 +181,6 @@ h1{font:500 clamp(2.8rem,10vw,6rem)/1 'Cormorant Garamond',Georgia,serif;text-al
 .pol{background:var(--ivory);padding:10px 10px 36px;border-radius:2px;box-shadow:0 10px 28px rgba(0,0,0,.4);transform:rotate(var(--r,-2deg))}.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.pol.miss::before{content:"";display:block;aspect-ratio:4/5;background:linear-gradient(135deg,#E8D5DC,#C8B5D8)}
 .inv2{text-align:center;padding:34px 22px;border:1px solid var(--gold);border-radius:14px;background:radial-gradient(circle at 0 50%,transparent 12px,#3b2a4a 13px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#3b2a4a 13px) right/51% 100% no-repeat;font:500 1.4rem/1.5 'Cormorant Garamond',serif}.inv2 h4{font:italic 600 2.4rem 'Cormorant Garamond',serif;color:var(--gold);margin:8px 0}
 @keyframes show{to{opacity:1}}
-.hz span{text-shadow:0 0 10px rgba(232,213,220,.45)}
-.hz{filter:drop-shadow(0 0 18px rgba(217,188,126,.18))}
 .ins2{font:italic 500 1.5rem/1.4 'Cormorant Garamond',serif;color:var(--ivory);text-align:center;margin:0 0 12px}.ins2.b{margin:14px 0 0;color:var(--gold)}
 </style>
 </head>
@@ -251,7 +249,7 @@ const CONTENT={
  16:[L(['Esta Navidad, no necesito absolutamente nada, más que a ti, me basta con ver las estrellas y saber que estás conmigo, beber un chocolate caliente, y saber que mi más grande deseo se hizo realidad.','Eres mi calor cuando afuera hace frío, mi lugar favorito en el mundo, sueño contigo todos los días. Aún estando despierto.','Que cada navidad y cada día nos pertenezcan, a ti y a mí','Feliz Navidad, señorita.'],'lav')],
  17:[L(['Mi amor tengo que decirte algo y necesito que en serio lo tengas en cuenta.','Por favor comunica todo lo que sientas, si hay algo que hago que te gusta mucho, dimelo para hacerlo más, si hay algo que no te gusta dímelo también.','Yo siempre quiero lo mejor para ti mi niña, y si hay algo que yo puedo hacer que te otorgue felicidad, dímelo.','Quiero que te sientas muy muy amada, por que en serio te amo infinitamente, quiero que te sientas segura.','Y por último me gustaría agradecerte por quedarte conmigo y elegirme aún viendo mi oscuridad.'],'','Algo muy importante')],
  18:[A('media/audio/arrullo.mp3'),{type:'drawing',src:'media/img/dibujo.png'}],
- 19:[A('media/audio/first-i-love-you.mp3'),L(['Verte por primera vez aquel primer día de clases fue una experiencia mágica, una que curiosamente no sabría que daría inicio a la más hermosa historia de amor.','Besarte por primera vez desató en mí una tormenta dulce de sentimientos: un universo entero se acomodó en un solo instante.','Eres el amanecer que no sabía que esperaba, el mar en el que quiero perderme y la tierra firme a la que siempre quiero volver. Contigo el tiempo se vuelve suave y el mundo, pequeño y bonito.','Si el amor tuviera un idioma, lo aprendí mirándote. Si tuviera un lugar, sería la curva de tu sonrisa. Y si tuviera una estación, sería esta: diciembre, tú y yo.','Lo que siento por ti no cabe en poemas ni en canciones ni en ninguna palabra que alguien haya dicho antes. Se parece más a una luz que no se apaga.','Te amo, Amanda. Más que a las estrellas, más que a la nieve, más que a cualquier cosa que tenga nombre.'],'dark')],
+ 19:[A('media/audio/first-i-love-you.mp3'),L(['Verte por primera vez aquel primer día de clases fue una experiencia mágica, una que curiosamente no sabría que daría inicio a la más hermosa historia de amor.','Besarte por primera vez desató en mí un cosmos de sentimientos, un universo entero se acomodó en un solo instante.','Eres el amanecer que no sabía que esperaba, el mar en el que quiero perderme, la tierra firme a la que siempre quiero volver, pero es que la verdad eres todo para mí y aún más que eso. Contigo el tiempo se vuelve suave y el mundo, pequeño y bonito.','Si el amor tuviera un idioma, lo aprendí mirándote. Si tuviera un lugar, sería tu hermosa sonrisa, tus cálidos brazos y esos ojos que me vuelven loco. Y si tuviera una estación, sería esta, diciembre, tú y yo.','Lo que siento por ti no cabe en poemas ni en canciones ni en ninguna palabra que alguien haya dicho antes. Podría intentar explicarte con metáforas de lo más hermosas, y aún asi jamás se acercará a todo lo que guarda mi alma por ti.','Te amo, mi Amanda. Más que a las estrellas, más que a la nieve, más que a cualquier cosa que tenga nombre.', 'Quiero estar por siempre contigo, toda la eternidad y aún más allá, en donde sea que estés tú, ahí será mi hogar.'],'dark')],
  20:[X('hearts')],
  21:[X('wish')],
  22:[X('flower')],
@@ -466,7 +464,75 @@ function later(f,t){TMR.push(setTimeout(f,t))}
 /* 10 · letrero de madera */
 FX.sign=e=>{e.innerHTML=`<div class="wood"><svg class="gl" viewBox="0 0 400 40"><path d="M0 8Q100 40 200 12T400 8" stroke="#2F4A3F" stroke-width="8" fill="none" stroke-linecap="round"/>${[30,90,150,215,280,345].map((x,i)=>`<circle class="li" cx="${x}" cy="${[20,30,27,15,26,22][i]}" r="4" fill="${i%2?'#E8D5DC':'#F6DDA0'}" style="animation-delay:${i*.4}s"/>`).join('')}</svg>Que todas mis navidades estén iluminadas con tu presencia mi amor, mientras estés conmigo, nada más importa</div><div class="cs"><u></u><u></u><u></u></div>`};
 /* 20 · corazon de te amo */
-FX.hearts=e=>{const z=mk('div','hz');let i=0;[[1,30,12],[.66,20,11],[.34,10,10]].forEach(([s,n,f])=>{for(let k=0;k<n;k++){const t=k/n*6.2832,x=16*Math.sin(t)**3,y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));const sp=mk('span',0,'te amo');sp.style.cssText=`left:${50+x*s*2.7}%;top:${46+y*s*2.7}%;--f:${f}px;animation-delay:${i++*70}ms`;z.appendChild(sp)}});e.appendChild(z)};
+FX.hearts=e=>{
+ const W=Math.min(380,e.clientWidth||340),H=Math.round(W*.98),D=Math.min(devicePixelRatio||1,1.5),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ e.innerHTML=`<div class="hx" style="width:${W}px;height:${H}px"><canvas></canvas><span class="hw">te amo</span></div><p class="ins2 b">Toca mi corazón</p>`;
+ const cv=e.querySelector('canvas'),hw=e.querySelector('.hw'),c=cv.getContext('2d');
+ cv.width=W*D;cv.height=H*D;c.scale(D,D);
+ const sc=W*.78/32,cx=W/2,cy=H*.5,T=1.5,TAU=6.2832;
+ hw.style.top=cy+'px';
+ const hp=t=>[16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))-2.5];
+ const pal=['#E8D5DC','#F5EBDD','#D9BC7E','#C8B5D8','#F2A7BD','#E07A9E','#9B6BD1','#B88CF0'];
+ const spr=pal.map(h=>{const s=document.createElement('canvas');s.width=s.height=48;const g=s.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);
+  r.addColorStop(0,'#fff');r.addColorStop(.2,h);r.addColorStop(.5,h+'55');r.addColorStop(1,h+'00');g.fillStyle=r;g.fillRect(0,0,48,48);return s});
+ const es=['💗','💜'].map(m=>{const s=document.createElement('canvas');s.width=s.height=72;const g=s.getContext('2d');g.font="56px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(m,36,38);return s});
+ const au=document.createElement('canvas');au.width=au.height=128;{const g=au.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(224,122,158,.34)');r.addColorStop(.55,'rgba(155,107,209,.15)');r.addColorStop(1,'rgba(48,33,61,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
+ /* particulas: contorno brillante + capas concentricas */
+ const P=[],add=(s,t,out)=>{
+  const[x,y]=hp(t),a=Math.random()*TAU,rr=W*(.55+Math.random()*.55),hx=x*s*sc+(Math.random()-.5)*(out?1:2.4),hy=y*s*sc+(Math.random()-.5)*(out?1:2.4);
+  P.push({hx,hy,x:RM?hx:Math.cos(a)*rr,y:RM?hy:Math.sin(a)*rr,vx:RM?0:-Math.sin(a)*140,vy:RM?0:Math.cos(a)*140,
+   r:out?1.5+Math.random()*1.1:.8+Math.random()*1.1,c:out?[0,1,2,4,4,5,6,6,7,7][Math.random()*10|0]:[0,3,4,5,6,6,7,7,3][Math.random()*9|0],
+   ph:Math.random()*TAU,d:RM?0:Math.random()*1800+(out?0:300),nd:Math.hypot(x*s,y*s)/17,o:(out?1:.62)*Math.min(1,.18+Math.abs(x*s)/2.6)})};
+ const NO=170;for(let i=0;i<NO;i++)add(1,i/NO*TAU+Math.random()*.02,1);
+ for(let L=1;L<=14;L++){const s=1-L*.065,n=Math.round(NO*s*.5);for(let i=0;i<n;i++)add(s,Math.random()*TAU,0)}
+ /* corazoncitos flotantes */
+ const F=[],hd=(x,y,s,r)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);c.beginPath();c.moveTo(0,3);c.bezierCurveTo(-7,-.5,-3.5,-6.5,0,-2.6);c.bezierCurveTo(3.5,-6.5,7,-.5,0,3);c.fill();c.restore()};
+ const fl=(x,y,vx,vy,s,life)=>{if(F.length<45)F.push({x,y,vx,vy,s,life,age:0,r:(Math.random()-.5)*.8,w:(Math.random()-.5)*.8,e:+(Math.random()<.5)})};
+ const ring=[];let mx=-999,my=-999,lastN=-1;
+ const bt=x=>{const u=((x%T)+T)%T/T;return Math.exp(-(((u-.06)/.045)**2))+.55*Math.exp(-(((u-.27)/.055)**2))};
+ const burst=(x,y)=>{
+  for(let i=0;i<8;i++){const a=Math.random()*TAU,v=40+Math.random()*90;fl(x,y,Math.cos(a)*v,Math.sin(a)*v-50,1+Math.random()*1.3,1.8+Math.random()*1.4)}
+  P.forEach(p=>{const dx=cx+p.x-x,dy=cy+p.y-y,d=Math.hypot(dx,dy);if(d<120&&d>.1){const f=(1-d/120)*300;p.vx+=dx/d*f;p.vy+=dy/d*f}});
+  ring.push({t:performance.now()/1000,tap:1})};
+ const pt=ev=>{const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*W,(ev.clientY-r.top)/r.height*H]};
+ cv.onpointermove=ev=>{[mx,my]=pt(ev)};
+ cv.onpointerdown=ev=>{[mx,my]=pt(ev);burst(mx,my)};
+ cv.onpointerleave=cv.onpointerup=cv.onpointercancel=()=>{mx=my=-999};
+ let last=performance.now();const t0=last;
+ const loop=now=>{
+  if(!e.isConnected)return;requestAnimationFrame(loop);
+  if(document.hidden||!cv.offsetParent){last=now;return}
+  const dt=Math.min(.033,(now-last)/1000),tm=(now-t0)/1000;last=now;
+  const A=RM?0:Math.min(1,Math.max(0,(tm-1.8)/1)),b0=bt(tm)*A,n=Math.floor(tm/T);
+  if(n!==lastN){lastN=n;if(A>.5){ring.push({t:tm+t0/1000});for(let i=0;i<2;i++){const[x,y]=hp(Math.random()*TAU);fl(cx+x*sc,cy+y*sc,(Math.random()-.5)*14,-22-Math.random()*16,.6+Math.random()*.9,3+Math.random()*1.5)}}}
+  c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+  /* aura */
+  const ar=W*1.2*(1+.05*b0);c.globalAlpha=Math.min(1,.75+.25*b0);c.drawImage(au,cx-ar/2,cy-ar/2,ar,ar);c.globalAlpha=1;
+  /* ondas */
+  c.lineWidth=1.4;
+  for(let i=ring.length-1;i>=0;i--){const r=ring[i],age=(now/1000)-(r.tap?r.t:r.t0||(r.t0=now/1000)),life=r.tap?1.1:1.6;
+   if(age>life){ring.splice(i,1);continue}
+   const k=1+age/life*(r.tap?.45:.6);c.strokeStyle=`rgba(${r.tap?'184,140,240':'242,167,189'},${(1-age/life)*(r.tap?.4:.32)})`;c.beginPath();
+   for(let a=0;a<=TAU+.1;a+=.1){const[x,y]=hp(a);a?c.lineTo(cx+x*sc*k,cy+y*sc*k):c.moveTo(cx+x*sc*k,cy+y*sc*k)}c.stroke()}
+  /* particulas */
+  for(const p of P){
+   const el=tm*1000-p.d;if(el<0)continue;
+   const b=bt(tm-p.nd*.16)*A,k=1+.055*b,tx=p.hx*k,ty=p.hy*k;
+   p.vx+=((tx-p.x)*16-p.vx*6.5)*dt;p.vy+=((ty-p.y)*16-p.vy*6.5)*dt;
+   const dx=cx+p.x-mx,dy=cy+p.y-my,d=Math.hypot(dx,dy);
+   if(d<64&&d>.1){const f=(1-d/64)**2*1500*dt;p.vx+=dx/d*f;p.vy+=dy/d*f}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   const tw=.7+.3*Math.sin(tm*3+p.ph),sz=p.r*(5.2+2.2*b);
+   c.globalAlpha=Math.min(1,el/500)*tw*p.o;c.drawImage(spr[p.c],cx+p.x-sz/2,cy+p.y-sz/2,sz,sz)}
+  /* corazoncitos */
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  for(let i=F.length-1;i>=0;i--){const f=F[i];f.age+=dt;if(f.age>f.life){F.splice(i,1);continue}
+   f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.985;f.vy=f.vy*.985-10*dt;f.r+=f.w*dt;
+   c.globalAlpha=Math.max(0,Math.min(1,f.age/.2,(f.life-f.age)/.8))*.9;const z=10+f.s*10;c.save();c.translate(f.x,f.y);c.rotate(f.r);c.drawImage(es[f.e],-z/2,-z/2,z,z);c.restore()}
+  c.globalAlpha=1;
+  hw.style.transform=`translate(-50%,-50%) scale(${1+.07*b0})`;
+ };
+ requestAnimationFrame(loop)};
 /* 21 · lluvia de estrellas con deseos */
 FX.wish=e=>{const W=['Un hogar','Una familia','Viajar contigo','Mil mañanas a tu lado','Una casa con jardín','Navidades de por vida','Bailar en la cocina','Cenas largas y risas','Envejecer a tu lado','Ver todas las estrellas contigo','Un amor sin final','Despertar siempre contigo'];
  const z=mk('div','ws2');W.forEach((w,i)=>{const s=mk('div','wst',`${STAR}<b>${w}</b>`);s.style.cssText=`left:${(i*31)%72+2}%;animation-delay:${i*-.8}s;animation-duration:${9+i%3}s`;s.onclick=()=>s.classList.toggle('hold');z.appendChild(s)});e.appendChild(z)};
