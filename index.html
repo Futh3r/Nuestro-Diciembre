@@ -182,6 +182,10 @@ h1{font:500 clamp(2.8rem,10vw,6rem)/1 'Cormorant Garamond',Georgia,serif;text-al
 .inv2{text-align:center;padding:34px 22px;border:1px solid var(--gold);border-radius:14px;background:radial-gradient(circle at 0 50%,transparent 12px,#3b2a4a 13px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#3b2a4a 13px) right/51% 100% no-repeat;font:500 1.4rem/1.5 'Cormorant Garamond',serif}.inv2 h4{font:italic 600 2.4rem 'Cormorant Garamond',serif;color:var(--gold);margin:8px 0}
 @keyframes show{to{opacity:1}}
 .ins2{font:italic 500 1.5rem/1.4 'Cormorant Garamond',serif;color:var(--ivory);text-align:center;margin:0 0 12px}.ins2.b{margin:14px 0 0;color:var(--gold)}
+.lv{position:relative;width:100%;height:min(68vh,520px);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#4a1f45,#160b22 55%,#07040d);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border:0;padding:0;display:block}
+.lv canvas{width:100%;height:100%;display:block}
+.lv span{position:absolute;left:8%;right:8%;bottom:7%;font:italic 500 1.35rem/1.35 'Cormorant Garamond',serif;color:#fff1e8;text-align:center;text-shadow:0 0 14px #000,0 0 6px #000;transition:opacity .8s;pointer-events:none}
+.lv+*{}
 </style>
 </head>
 <body>
@@ -254,7 +258,7 @@ const CONTENT={
  21:[X('wish')],
  22:[X('flower')],
  23:[L(['Estoy inmensamente agradecido con Dios por tenerte en mi vida.','Mi amor, tú eres suficiente. Eres hermosa por dentro y por fuera, y perfectamente imperfecta.','Cuando dudes de ti, piensa en cómo te veo yo, con admiración, con un inmenso amor, con ternura y con una suerte enorme de tenerte. Sabes que podría pasar todo el día mencionando como te veo y lo que me haces sentir y aún asi no será suficiente.','Respira mi amor. Aquí estoy, aunque no esté cerca. Siempre aquí.'],'rose','No existe duda.')],
- 24:[L(['Después de todo, el mejor regalo que pude pedir eres tú.','Mi mayor tesoro, mi hogar, mi razón favorita para creer en la magia de la Navidad.','Gracias por existir, por elegirme y por convertir cada día en algo que vale la pena celebrar.','Te amo hoy, mañana y en todas las vidas que vengan.'],'oath big')],
+ 24:[X('love'),L(['Después de todo, el mejor regalo que pude pedir eres tú.','Mi mayor tesoro, mi hogar, mi razón favorita para creer en la magia de la Navidad.','Gracias por existir, por elegirme y por convertir cada día en algo que vale la pena celebrar.','Te amo hoy, mañana y por toda la eternidad.','Hoy se abre la última casilla, pero lo nuestro apenas sigue empezando.'],'oath big')],
  25:[X('journey'),L(['Hemos recorrido juntos este diciembre, puerta por puerta.','Ojalá nos esperen muchos más: más Navidades, más viajes, más risas, más noches mirando las estrellas y un hogar lleno de todo lo que soñamos.','Que el próximo año nos encuentre aún más juntos, y el siguiente más.','Feliz Navidad, mi amor.'],'dark')]
 };
 const SPECIAL={1:'box',9:'box',11:'cookie',15:'box',20:'box',24:'grand',25:'grand'};
@@ -544,6 +548,78 @@ FX.flower=e=>{const P=(n,r,c,o)=>[...Array(n)].map((_,i)=>`<g class="pt" style="
 FX.list=e=>{const T=['Tus hermosos rizos','Tu risa','La forma en que me miras','Tus abrazos','Tu voz','Cómo me escuchas','Lo íncreible que eres','Cómo haces que cualquier lugar donde estés se convierta en mi hogar','Podría seguir enumerando una infinidad de cosas, porque de ti absolutamente todo me gusta. Y lo que aún no conozco, sé que también me va a encantar.'];
  e.innerHTML=`<ol class="ls">${T.map((t,i)=>`<li class="${i>7?'end':''}" style="--i:${i}">${t}</li>`).join('')}</ol>`};
 /* 25 · viaje por los dias */
+FX.love=e=>{
+ const letter=CN.querySelector('.ppr');if(!letter)return;
+ const lines=[...letter.querySelectorAll('p')].map(p=>p.textContent);letter.hidden=true;
+ e.innerHTML='<button type="button" class="lv" aria-label="Mantén presionado para unir nuestras almas"><canvas></canvas><span aria-live="polite">Hay dos almas que se han buscado desde siempre.<br>Mantén tu dedo aquí.</span></button>';
+ const box=e.firstChild,cv=box.querySelector('canvas'),tx=box.querySelector('span'),g=cv.getContext('2d');
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=Math.random,TAU=6.283,GOLD='#ffc766',ROSE='#ff6f9c';
+ const inf=t=>{const n=1+Math.sin(t)**2;return[16*Math.cos(t)/n,19*Math.sin(t)*Math.cos(t)/n]};
+ const stars=[...Array(110)].map(()=>[rnd(),rnd(),rnd()*1.3+.3,rnd()*TAU]);
+ const P=[...Array(1100)].map((_,i)=>{const t=rnd()*TAU,[x,y]=inf(t),j=i<850?1:3.4;return{x:x+(rnd()-.5)*j,y:y+(rnd()-.5)*j,a:rnd()*TAU,v:.3+rnd()*.8,r:.6+rnd()*1.7,c:[GOLD,ROSE,'#ffd0dd','#fff2d8'][i%4]}});
+ let hold=false,q=0,last=0,beat=0,start=0,boom=false;
+ const say=(t,d)=>TMR.push(setTimeout(()=>{tx.style.opacity=0;TMR.push(setTimeout(()=>{tx.textContent=t;tx.style.opacity=1},800))},d));
+ const buzz=v=>navigator.vibrate&&navigator.vibrate(v);
+ const set=v=>ev=>{hold=v;if(ev.cancelable&&ev.type!=='pointerleave')ev.preventDefault()};
+ box.onpointerdown=set(true);box.onpointerup=box.onpointercancel=box.onpointerleave=set(false);
+ box.onkeydown=ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();hold=true}};box.onkeyup=()=>hold=false;
+ box.oncontextmenu=ev=>ev.preventDefault();
+ const dot=(x,y,r,c,al)=>{g.globalAlpha=al;g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);g.fill()};
+ const glow=(x,y,r,c,al)=>{const a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(1,'transparent');g.globalAlpha=al;g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)};
+ const thump=ph=>Math.exp(-((ph-.1)**2)*240)+.6*Math.exp(-((ph-.3)**2)*240);
+ const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v);
+ const draw=now=>{
+  if(!box.isConnected||M.hidden)return;
+  requestAnimationFrame(draw);
+  const w=box.clientWidth,h=box.clientHeight,d=devicePixelRatio||1,dt=Math.min(50,now-(last||now));last=now;
+  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);
+  if(!start){q=clamp(q+(hold?dt/5000:-dt/3000));
+   if(hold&&now-beat>1150-q*500){beat=now;buzz([25,90,35])}
+   if(q>=1){start=now;say('Ya puedes soltar.',0);say('Dos almas, un mismo latido.',2600);say('Y ya no hay dónde termina una y empieza la otra.',6600)}}
+  const t=start?(now-start)/1000:0,T=now/1000,cx=w/2,cy=h*.4,sc=Math.min(w/37,h/38);
+  g.globalCompositeOperation='lighter';
+  stars.forEach(([x,y,r,p])=>dot(x*w,y*h,r,'#fff',.2+.25*Math.abs(Math.sin(T+p))));
+  if(t<8){
+   /* dos almas: se atraen, comparten su luz y sus latidos se vuelven uno */
+   const sync=clamp(t/4),fuse=ease(clamp((t-4)/3.8)),R=(start?w*.22:w*(.36-.14*q))*(1-fuse);
+   const ang=(calm?0:q*1.6+t*.7+fuse*fuse*9);
+   const A=[cx+Math.cos(ang)*R,cy+Math.sin(ang)*R*.65],B=[cx-Math.cos(ang)*R,cy-Math.sin(ang)*R*.65];
+   const pa=thump((T/1.05)%1),pb=thump((T/1.05+.45*(1-sync))%1);
+   const link=clamp(q*.5+t/3);
+   for(let i=0;i<9;i++){const off=Math.sin(T*1.7+i*1.3)*(14+i*7)*(1-fuse);
+    g.globalAlpha=link*.22;g.strokeStyle=i%2?GOLD:ROSE;g.lineWidth=1.2;g.beginPath();g.moveTo(...A);
+    g.bezierCurveTo(A[0]+(B[0]-A[0])*.3,A[1]-off*2,A[0]+(B[0]-A[0])*.7,B[1]+off*2,...B);g.stroke()}
+   for(let i=0;i<140;i++){const u=(T*.35+i/140)%1,dir=i%2,F=dir?A:B,G=dir?B:A,sw=Math.sin(u*Math.PI)*Math.sin(i*7.3)*55*(1-fuse*.6);
+    dot(F[0]+(G[0]-F[0])*u+Math.cos(i)*sw,F[1]+(G[1]-F[1])*u+sw,1.7,dir?GOLD:ROSE,link*Math.sin(u*Math.PI))}
+   [[A,GOLD,pa],[B,ROSE,pb]].forEach(([p,c,pu])=>{glow(p[0],p[1],42+pu*26+fuse*40,c,.9);glow(p[0],p[1],13+pu*5,'#fff',1)});
+   if(fuse>.6)glow(cx,cy,(fuse-.6)*w*(.9+thump((T*1.6)%1)*.3),'#fff0e0',(fuse-.6)*1.8);
+  }else if(t<11.5){
+   /* una sola alma traza el infinito y vuelve al centro */
+   const u=ease(clamp((t-8)/3.2)),end=Math.PI/2+u*TAU;
+   g.lineCap='round';
+   for(let i=1;i<=150;i++){const k=i/150,p0=inf(Math.PI/2+(end-Math.PI/2)*(i-1)/150),p1=inf(Math.PI/2+(end-Math.PI/2)*k);
+    g.globalAlpha=.25+.6*k;g.strokeStyle=k>.5?'#ffd9a0':ROSE;g.lineWidth=1+4*k;g.beginPath();g.moveTo(cx+p0[0]*sc,cy+p0[1]*sc);g.lineTo(cx+p1[0]*sc,cy+p1[1]*sc);g.stroke()}
+   const h0=inf(end),charge=clamp((t-11.2)/.3);
+   glow(cx+h0[0]*sc,cy+h0[1]*sc,55+charge*90,'#ffdfc0',1);glow(cx+h0[0]*sc,cy+h0[1]*sc,14,'#fff',1);
+  }else{
+   /* explosión desde el centro: queda el infinito latiendo */
+   if(!boom){boom=true;buzz([200,60,120,60,300]);let z=2200;lines.forEach(l=>{say(l,z);z+=2500+l.length*45});TMR.push(setTimeout(()=>{letter.hidden=false},z+2200))}
+   const x=t-11.5,settle=ease(clamp((x-.5)/2.2)),ph=(T/1.15)%1,pu=calm?0:thump(ph),grow=1+pu*.09;
+   glow(cx,cy,w*(.55+pu*.14),'#c22a6a',.35+pu*.25);
+   P.forEach((p,i)=>{const far=(1-Math.exp(-x*5))*p.v*Math.max(w,h)*.6,ex=cx+Math.cos(p.a)*far,ey=cy+Math.sin(p.a)*far;
+    const ix=cx+p.x*sc*grow,iy=cy+p.y*sc*grow;
+    dot(ex+(ix-ex)*settle,ey+(iy-ey)*settle,p.r*(1+pu*.6),p.c,.85);
+    if(i%9===0&&settle===1){const u=(T*.55+i*.013)%1;dot(ix+Math.cos(p.a)*u*38,iy+Math.sin(p.a)*u*38,p.r*(1-u),p.c,1-u)}});
+   if(settle===1){[0,Math.PI].forEach((o,n)=>{const [px,py]=inf(T*1.1+o);glow(cx+px*sc*grow,cy+py*sc*grow,26+pu*14,n?ROSE:GOLD,1);dot(cx+px*sc*grow,cy+py*sc*grow,4,'#fff',1)});
+    const r=ph*w*.75;g.globalAlpha=(1-ph)*.35;g.strokeStyle='#ffb3c8';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,r,r*.6,0,0,TAU);g.stroke()}
+   if(x<1.8){[0,.2,.45].forEach(o=>{const a=x-o;if(a>0&&a<1.3){g.globalAlpha=1-a/1.3;g.strokeStyle='#ffe6dc';g.lineWidth=5*(1-a/1.3);g.beginPath();g.arc(cx,cy,a*w,0,TAU);g.stroke()}});
+    if(!calm&&x<.7){g.globalAlpha=(1-x/.7)*.85;g.fillStyle='#fff4ec';g.fillRect(0,0,w,h)}}
+  }
+  g.globalAlpha=1;
+ };
+ requestAnimationFrame(draw);
+};
 FX.journey=e=>{e.innerHTML=`<div class="jr">${[...Array(24)].map((_,i)=>`<div class="st" style="--i:${i}"><div>${obj(i+1)}<em>${i+1}</em></div><div></div></div>`).join('')}</div>`};
 /* 14 · vinilo (enlace a la playlist existente) */
 FX.vinyl=e=>{e.innerHTML=`<a ${PLAYLIST_URL?`href="${PLAYLIST_URL}" target="_blank" rel="noopener"`:''}><svg class="vn" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#120b1a"/>${[84,74,64,54,44].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#3a2848" stroke-width="1.4"/>`).join('')}<circle cx="100" cy="100" r="30" fill="#78618A"/><circle cx="100" cy="100" r="24" fill="#E8D5DC"/><path d="M93 90l18 10-18 10z" fill="#30213D"/></svg></a>`};
